@@ -1,0 +1,11 @@
+services:
+  integration:
+    image: ghcr.io/jackjpowell/uc-intg-jvc:latest
+    container_name: uc-jvc-projector
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      - UC_INTEGRATION_INTERFACE="0.0.0.0"
+      - UC_INTEGRATION_HTTP_PORT="9166"
+    volumes:
+      - uc-jvc-projector:/config
